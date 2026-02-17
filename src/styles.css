@@ -1,0 +1,449 @@
+/* ============================================
+   MedCore — Medical Service System Design
+   ============================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+    /* Medical / Clinical Palette */
+    --mc-primary: #0f766e;
+    /* Medical Teal */
+    --mc-primary-light: #115e59;
+    --mc-primary-dark: #134e4a;
+
+    --mc-accent: #0d9488;
+    /* Bright Teal for interactions */
+    --mc-accent-light: #2dd4bf;
+
+    --mc-bg: #f8fafc;
+    /* Clinical White/Gray */
+    --mc-surface: #ffffff;
+    --mc-surface-alt: #f1f5f9;
+
+    /* High Contrast Text */
+    --mc-text: #000000;
+    /* Pure Black for legibility */
+    --mc-text-secondary: #334155;
+    /* Dark Slate */
+
+    --mc-border: #94a3b8;
+    /* Visible, strong borders */
+    --mc-border-light: #cbd5e1;
+
+    --mc-danger: #dc2626;
+    --mc-success: #16a34a;
+    --mc-warning: #ea580c;
+
+    /* Functional Shadows */
+    --mc-shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.1);
+    --mc-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    /* High Density Geometry */
+    --mc-radius: 4px;
+    --mc-radius-sm: 2px;
+    --mc-radius-xs: 2px;
+
+    --mc-transition: all 0.1s ease-out;
+}
+
+/* --- Base Styles --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--mc-bg);
+    color: var(--mc-text);
+    line-height: 1.3;
+    font-size: 12px;
+    /* High density base size */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--mc-text);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+/* --- System Forms (High Density) --- */
+.form-control,
+.form-select {
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-sm);
+    padding: 0.4rem 0.6rem;
+    /* Comfortable padding */
+    font-size: 13px;
+    /* Legible size */
+    color: var(--mc-text);
+    background-color: var(--mc-surface);
+    height: 36px;
+    /* Fixed height for consistency */
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mc-primary);
+    box-shadow: 0 0 0 1px var(--mc-primary);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 11px;
+    margin-bottom: 0.1rem;
+    color: var(--mc-text-secondary);
+    text-transform: uppercase;
+}
+
+.input-group-text {
+    padding: 0.2rem 0.5rem;
+    font-size: 11px;
+    background: var(--mc-surface-alt);
+    border: 1px solid var(--mc-border);
+    color: var(--mc-text);
+    height: 36px;
+}
+
+/* --- Custom High-Visibility Checkbox --- */
+.form-check-input {
+    border: 2px solid var(--mc-text-secondary);
+    /* Thicker border */
+    width: 16px;
+    height: 16px;
+    margin-top: 0.15rem;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--mc-primary);
+    border-color: var(--mc-primary);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25);
+}
+
+/* --- System Buttons --- */
+.btn {
+    font-weight: 600;
+    font-size: 13px;
+    /* Slightly larger text */
+    padding: 0.5rem 1rem;
+    /* Better padding */
+    min-height: 38px;
+    /* Taller button for visibility */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--mc-radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    line-height: normal;
+    /* Let flex handle alignment */
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.card {
+    overflow: visible !important;
+}
+
+/* Fix clipped dropdowns/buttons */
+
+.btn-sm {
+    height: 24px;
+    padding: 0 0.5rem;
+    font-size: 11px;
+    line-height: 22px;
+}
+
+.btn-lg {
+    height: 36px;
+    padding: 0 1.2rem;
+    font-size: 13px;
+}
+
+.btn-primary {
+    background-color: var(--mc-primary) !important;
+    border-color: var(--mc-primary-dark) !important;
+    color: white !important;
+    box-shadow: 0 1px 2px rgba(15, 118, 110, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--mc-primary-light) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(15, 118, 110, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+    background-color: var(--mc-primary-dark) !important;
+}
+
+/* Override Bootstrap Success/Danger with Medical Colors */
+.btn-success {
+    background-color: var(--mc-primary) !important;
+    border-color: var(--mc-primary-dark) !important;
+    color: white !important;
+}
+
+.btn-danger {
+    background-color: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: white !important;
+}
+
+.btn-outline-secondary {
+    background: white;
+    border-color: var(--mc-border);
+    color: var(--mc-text-secondary);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--mc-surface-alt);
+    border-color: var(--mc-text);
+    color: var(--mc-text);
+}
+
+/* --- Data Grid (Dense Tables) --- */
+.table {
+    font-size: 12px;
+    margin-bottom: 0;
+    border-color: var(--mc-border);
+}
+
+.table th {
+    background-color: #e2e8f0;
+    /* Darker header background */
+    color: black;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 2px solid var(--mc-border);
+}
+
+.table td {
+    padding: 0.3rem 0.5rem;
+    /* Compact rows */
+    border-bottom: 1px solid var(--mc-border-light);
+    color: black;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e0f2f1;
+    /* Light teal hover */
+}
+
+/* --- Cards / Panels --- */
+.card {
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius) !important;
+    box-shadow: none !important;
+}
+
+.card-header {
+    background-color: #f1f5f9;
+    border-bottom: 1px solid var(--mc-border);
+    padding: 0.5rem 0.8rem;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--mc-text);
+    text-transform: uppercase;
+}
+
+.action-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    border-color: var(--mc-primary) !important;
+}
+
+.card-body {
+    padding: 0.8rem;
+}
+
+/* --- Utilities --- */
+.bg-light {
+    background-color: #f8fafc !important;
+}
+
+.text-muted {
+    color: #64748b !important;
+}
+
+.border {
+    border-color: var(--mc-border) !important;
+}
+
+.shadow-sm {
+    box-shadow: none !important;
+}
+
+/* --- Global Spinner --- */
+.loading-spinner-global {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(15, 118, 110, 0.2);
+    border-top: 3px solid var(--mc-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- Page Bar --- */
+.page-bar {
+    background: white;
+    border: 1px solid var(--mc-border);
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.page-desc {
+    margin: 0;
+    font-size: 11px;
+    color: var(--mc-text-secondary);
+}
+
+.page-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--mc-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--mc-radius-sm);
+    margin-right: 0.8rem;
+    font-size: 12px;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border: 2px solid #f1f5f9;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Custom Searchable Dropdown */
+.custom-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 1050;
+    background: white;
+    border: 1px solid var(--mc-border);
+    border-radius: 0 0 var(--mc-radius) var(--mc-radius);
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.dropdown-item-custom {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--mc-surface-alt);
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item-custom:hover {
+    background-color: var(--mc-surface-alt);
+}
+
+.dropdown-item-custom:last-child {
+    border-bottom: none;
+}
+
+
+/* --- Global Print Styles --- */
+@media print {
+    @page {
+        size: auto;
+        margin: 0;
+    }
+
+    body,
+    html {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    /* Hide UI elements globally */
+    .no-print,
+    header,
+    footer,
+    .app-header,
+    .app-footer,
+    .btn,
+    .page-bar {
+        display: none !important;
+    }
+
+    /* Reset main content for print */
+    main,
+    main.with-header {
+        padding-top: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: visible !important;
+        background: white !important;
+        box-shadow: none !important;
+    }
+}

@@ -1,0 +1,215 @@
+/* Dashboard Component Styles */
+
+.dashboard-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Hero Section */
+.dashboard-hero {
+    background: var(--mc-gradient-primary);
+    border-radius: var(--mc-radius);
+    padding: 2rem 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(56, 178, 172, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.2rem;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.88rem;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.stat-pill i {
+    font-size: 0.9rem;
+    color: var(--mc-accent-light);
+}
+
+/* Action Cards */
+.card-accent {
+    height: 4px;
+    width: 100%;
+}
+
+.accent-blue {
+    background: var(--mc-gradient-primary);
+}
+
+.accent-green {
+    background: var(--mc-gradient-success);
+}
+
+.accent-teal {
+    background: var(--mc-gradient-accent);
+}
+
+.accent-slate {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
+
+.card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    transition: var(--mc-transition);
+}
+
+.icon-blue {
+    background: rgba(30, 58, 95, 0.08);
+    color: var(--mc-primary);
+}
+
+.icon-green {
+    background: rgba(56, 161, 105, 0.08);
+    color: var(--mc-success);
+}
+
+.icon-teal {
+    background: rgba(56, 178, 172, 0.08);
+    color: var(--mc-accent);
+}
+
+.icon-slate {
+    background: rgba(100, 116, 139, 0.08);
+    color: #64748b;
+}
+
+.action-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+.card-info .card-title,
+.card-body .card-title {
+    color: var(--mc-text);
+    font-size: 1.05rem;
+}
+
+.card-arrow {
+    color: var(--mc-border);
+    font-size: 1.2rem;
+    transition: var(--mc-transition);
+}
+
+.action-card:hover .card-arrow {
+    color: var(--mc-primary);
+    transform: translateX(4px);
+}
+
+/* Count Badges on Cards */
+.card-count-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    letter-spacing: 0.02em;
+}
+
+.badge-blue {
+    background: rgba(30, 58, 95, 0.08);
+    color: var(--mc-primary);
+}
+
+.badge-green {
+    background: rgba(56, 161, 105, 0.08);
+    color: var(--mc-success);
+}
+
+.badge-teal {
+    background: rgba(56, 178, 172, 0.08);
+    color: var(--mc-accent);
+}
+
+.badge-slate {
+    background: rgba(100, 116, 139, 0.08);
+    color: #64748b;
+}
+
+/* Stats Overview Cards */
+.stat-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.stat-icon-blue {
+    background: rgba(30, 58, 95, 0.08);
+    color: var(--mc-primary);
+}
+
+.stat-icon-teal {
+    background: rgba(56, 178, 172, 0.08);
+    color: var(--mc-accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+    }
+}

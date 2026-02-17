@@ -1,0 +1,300 @@
+<div class="container-fluid p-4 no-print" style="max-width: 1400px;">
+    <!-- Page Header -->
+    <div class="page-bar animate-fade-in-up">
+        <div class="d-flex align-items-center">
+            <div class="page-icon"><i class="bi bi-receipt"></i></div>
+            <div>
+                <h2 class="page-title">New Invoice</h2>
+                <p class="page-desc">Create a new bill for patient consultation and services</p>
+            </div>
+        </div>
+        <a routerLink="/" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Empty State -->
+    <div class="card p-5 text-center" *ngIf="patients.length === 0 || doctors.length === 0">
+        <div class="text-muted mb-3"><i class="bi bi-exclamation-circle" style="font-size: 2rem;"></i></div>
+        <h5 class="mb-2">Setup Required</h5>
+        <p class="text-muted mb-4">Please register patients and add active doctors before generating bills.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a routerLink="/registration" class="btn btn-primary btn-sm" *ngIf="patients.length === 0">Register
+                Patient</a>
+            <a routerLink="/doctors" class="btn btn-primary btn-sm" *ngIf="doctors.length === 0">Add Doctor</a>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="row g-4" *ngIf="patients.length > 0 && doctors.length > 0">
+        <!-- LEFT PANEL: Invoice Details -->
+        <div class="col-lg-8">
+            <div class="card h-100 animate-fade-in-up">
+                <div class="card-header">
+                    <i class="bi bi-person-lines-fill me-2"></i> Patient & Doctor Details
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Patient</label>
+                            <!-- Custom Searchable Dropdown -->
+                            <div class="position-relative">
+                                <div class="input-group">
+                                    <span class="input-group-text sys-input-icon"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control"
+                                        placeholder="Search Patient (Name or Phone)..." [(ngModel)]="patientSearchTerm"
+                                        (input)="filterPatients()" (focus)="onPatientInputFocus()"
+                                        (blur)="onPatientInputBlur()">
+                                    <button class="btn btn-outline-secondary" type="button" *ngIf="selectedPatient"
+                                        (click)="selectedPatient = undefined; selectedPatientId = undefined; patientSearchTerm = ''">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Dropdown Menu -->
+                                <div class="custom-dropdown-menu shadow-sm" *ngIf="showPatientDropdown">
+                                    <div *ngFor="let p of filteredPatients" class="dropdown-item-custom"
+                                        (click)="selectPatient(p)">
+                                        <div class="fw-bold">{{ p.name }}</div>
+                                        <div class="small text-muted">
+                                            <span>{{ p.age }}yo, {{ p.gender }}</span> •
+                                            <span class="ms-1"><i class="bi bi-telephone-fill"
+                                                    style="font-size: 0.7rem;"></i> {{ p.phone }}</span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="filteredPatients.length === 0" class="p-3 text-center text-muted small">
+                                        No patients found. <a routerLink="/registration">Register New?</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-text text-muted" *ngIf="selectedPatient">
+                                <i class="bi bi-telephone me-1"></i> {{ selectedPatient.phone }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Attending Doctor</label>
+                            <select class="form-select" [(ngModel)]="selectedDoctorId" (change)="onDoctorSelect()">
+                                <option [ngValue]="undefined" disabled>Select Doctor...</option>
+                                <option *ngFor="let d of doctors" [value]="d.id">Dr. {{ d.name }} — {{ d.specialization
+                                    }}</option>
+                            </select>
+                            <div class="form-text text-muted" *ngIf="selectedDoctor">
+                                <i class="bi bi-tag me-1"></i> Consultation Fee: {{ selectedDoctor.consultationFee |
+                                currency:'INR':'symbol':'1.0-0' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split View for Items -->
+                    <div class="row g-0 border rounded overflow-hidden"
+                        style="min-height: 400px; border-color: var(--mc-border) !important;">
+                        <!-- Available Charges List -->
+                        <div class="col-md-5 border-end bg-light d-flex flex-column"
+                            style="border-color: var(--mc-border) !important;">
+                            <div class="p-2 border-bottom bg-white">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control border-start-0"
+                                        placeholder="Filter charges..." [(ngModel)]="searchTerm">
+                                </div>
+                            </div>
+                            <div class="list-group list-group-flush overflow-auto flex-grow-1"
+                                style="max-height: 400px;">
+                                <button type="button"
+                                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                    *ngFor="let charge of filteredCharges" (click)="toggleCharge(charge)"
+                                    [class.active-charge]="isChargeSelected(charge)">
+                                    <div class="d-flex align-items-center">
+                                        <div class="form-check m-0">
+                                            <input class="form-check-input visible-checkbox" type="checkbox"
+                                                [checked]="isChargeSelected(charge)" style="pointer-events: none;">
+                                        </div>
+                                        <span class="ms-3" [class.fw-bold]="isChargeSelected(charge)">{{ charge.itemName
+                                            }}</span>
+                                    </div>
+                                    <span class="badge bg-light text-dark border">{{ charge.value |
+                                        currency:'INR':'symbol':'1.0-0' }}</span>
+                                </button>
+                                <div class="p-4 text-center text-muted" *ngIf="filteredCharges.length === 0">
+                                    <small>No charges found.</small>
+                                </div>
+                            </div>
+                            <!-- Custom Item Quick Add -->
+                            <div class="p-3 border-top bg-white">
+                                <label class="form-label mb-2">Add Custom Item</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" class="form-control" placeholder="Item Name"
+                                        [(ngModel)]="newCustomItemName">
+                                    <input type="number" class="form-control" placeholder="Cost"
+                                        [(ngModel)]="newCustomItemCost" style="max-width: 80px;">
+                                    <button class="btn btn-outline-primary" (click)="addCustomItem()"
+                                        [disabled]="!newCustomItemName">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bill Items Table -->
+                        <div class="col-md-7 bg-white d-flex flex-column">
+                            <div class="table-responsive flex-grow-1">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="ps-3 bg-white border-bottom">Billable Item</th>
+                                            <th class="text-end bg-white border-bottom" style="width: 100px;">Cost</th>
+                                            <th class="text-center bg-white border-bottom" style="width: 40px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngIf="selectedDoctor">
+                                            <td class="ps-3">
+                                                <div class="fw-bold text-primary">Consultation Fee</div>
+                                                <div class="small text-muted">Dr. {{ selectedDoctor.name }}</div>
+                                            </td>
+                                            <td class="text-end fw-bold">{{ selectedDoctor.consultationFee |
+                                                currency:'INR':'symbol':'1.0-0' }}</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr *ngFor="let item of billItems; let i = index">
+                                            <td class="ps-3">{{ item.itemName }}</td>
+                                            <td class="text-end p-0">
+                                                <input type="number"
+                                                    class="form-control form-control-sm border-0 text-end h-100 shadow-none bg-transparent"
+                                                    [(ngModel)]="item.cost">
+                                            </td>
+                                            <td class="text-center item-action">
+                                                <button class="btn btn-link btn-sm text-danger p-0"
+                                                    (click)="removeBillItem(i)">
+                                                    <i class="bi bi-x"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr *ngIf="!selectedDoctor && billItems.length === 0">
+                                            <td colspan="3" class="text-center py-5 text-muted">
+                                                Select a doctor and items to build the invoice.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="p-3 bg-light border-top">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted text-uppercase small fw-bold">Total Amount</span>
+                                    <span class="fs-4 fw-bold text-primary">{{ calculateTotal() |
+                                        currency:'INR':'symbol':'1.0-0' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card-footer bg-white border-top p-3 text-end">
+                    <button class="btn btn-primary" (click)="generateBill()"
+                        [disabled]="!selectedDoctorId || !selectedPatientId || isLoading">
+                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"
+                            aria-hidden="true"></span>
+                        <i *ngIf="!isLoading" class="bi bi-check2-circle me-1"></i>
+                        <span *ngIf="isLoading">Generating...</span>
+                        <span *ngIf="!isLoading">Generate & Print Invoice</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: Preview (Optional or Collapsible) -->
+        <!-- For this layout, we'll keep the preview below or as a modal state, 
+             but for now let's just show the generated bill container if active. -->
+    </div>
+</div>
+
+<!-- Print Preview Modal / Overlay -->
+<div class="modal d-block" tabindex="-1" *ngIf="billGenerated" style="background: rgba(0,0,0,0.5); overflow-y: auto;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-light border-bottom">
+                <h6 class="modal-title fw-bold text-uppercase">Invoice Preview</h6>
+                <button type="button" class="btn-close" (click)="billGenerated = false"></button>
+            </div>
+            <div class="modal-body p-0 bg-secondary bg-opacity-10 d-flex justify-content-center">
+
+                <!-- A4 Paper Representation -->
+                <div class="bg-white shadow-sm my-4 invoice-page" style="width: 210mm; min-height: 297mm;">
+                    <!-- A4 Header -->
+                    <div class="border-bottom pb-4 mb-5">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h1 class="h3 fw-bold text-primary mb-2">{{ hospital?.name }}</h1>
+                                <p class="text-secondary small mb-1 w-75">{{ hospital?.address }}</p>
+                                <p class="text-secondary small mt-0">Ph: {{ hospital?.phone }}</p>
+                            </div>
+                            <div class="text-end">
+                                <h2 class="h6 text-uppercase text-muted fw-bold mb-2">Tax Invoice</h2>
+                                <p class="mb-1 fw-bold fs-5">#{{ billDate.getTime().toString().slice(-6) }}</p>
+                                <p class="small text-muted">{{ billDate | date:'mediumDate' }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bill To Info -->
+                    <div class="row mb-5">
+                        <div class="col-7">
+                            <span class="text-muted text-uppercase small fw-bold d-block mb-1">Bill To</span>
+                            <div class="fw-bold">{{ selectedPatient?.name }}</div>
+                            <div class="small text-muted">{{ selectedPatient?.age }} Y / {{ selectedPatient?.gender }}
+                            </div>
+                            <div class="small text-muted">{{ selectedPatient?.address }}</div>
+                            <div class="small text-muted">{{ selectedPatient?.phone }}</div>
+                        </div>
+                        <div class="col-5">
+                            <span class="text-muted text-uppercase small fw-bold d-block mb-1">Dr. In Charge</span>
+                            <div class="fw-bold">Dr. {{ selectedDoctor?.name }}</div>
+                            <div class="small text-muted">{{ selectedDoctor?.specialization }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Items -->
+                    <table class="table table-bordered mb-4" style="border-color: #e2e8f0;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-3 py-2 text-dark">Description</th>
+                                <th class="text-end py-2 pe-3 text-dark" style="width: 120px;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-3 py-2">Consultation Fee</td>
+                                <td class="text-end py-2 pe-3">{{ selectedDoctor?.consultationFee |
+                                    currency:'INR':'symbol':'1.0-0' }}</td>
+                            </tr>
+                            <tr *ngFor="let item of billItems">
+                                <td class="ps-3 py-2">{{ item.itemName }}</td>
+                                <td class="text-end py-2 pe-3">{{ item.cost | currency:'INR':'symbol':'1.0-0' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-end fw-bold py-3 pe-3 border-0">Total Amount</td>
+                                <td class="text-end fw-bold py-3 pe-3 bg-light border-0 text-primary">{{
+                                    calculateTotal() | currency:'INR':'symbol':'1.0-0' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Footer -->
+                    <div class="mt-5 pt-5 text-center">
+                        <p class="small text-muted mb-5">By paying this bill, you agree to our terms of service.</p>
+                        <div class="border-top d-inline-block pt-2" style="width: 200px;">
+                            <span class="small fw-bold text-uppercase">Authorized Signature</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer bg-light border-top">
+                <button type="button" class="btn btn-outline-secondary" (click)="billGenerated = false">Close</button>
+                <button type="button" class="btn btn-primary" (click)="printBill()">
+                    <i class="bi bi-printer me-2"></i> Print Invoice
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

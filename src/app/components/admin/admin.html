@@ -1,0 +1,123 @@
+<div class="container mt-4 mb-5">
+    <div class="page-bar animate-fade-in-up">
+        <div class="page-bar-left">
+            <div class="page-icon icon-slate"><i class="bi bi-gear-fill"></i></div>
+            <div>
+                <h2 class="page-title">Admin Settings</h2>
+                <p class="page-desc">Manage hospital settings and patient database</p>
+            </div>
+        </div>
+        <a routerLink="/" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-pills mb-3 nav-justified shadow-sm animate-fade-in-up stagger-1">
+        <li class="nav-item">
+            <a class="nav-link fw-bold" [class.active]="activeTab === 'hospital'" (click)="setTab('hospital')"
+                href="javascript:void(0)">
+                <i class="bi bi-hospital me-1"></i> Hospital Info
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link fw-bold" [class.active]="activeTab === 'patients'" (click)="setTab('patients')"
+                href="javascript:void(0)">
+                <i class="bi bi-people me-1"></i> Patient Database
+            </a>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+
+        <!-- Hospital Settings Tab -->
+        <div class="tab-pane fade show active" *ngIf="activeTab === 'hospital'">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header sys-card-header">
+                    <i class="bi bi-building me-2"></i> Update Hospital Details
+                </div>
+                <div class="card-body p-4">
+                    <form [formGroup]="hospitalForm" (ngSubmit)="updateHospital()">
+                        <div class="mb-2">
+                            <label class="form-label">Hospital Name</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text sys-input-icon"><i class="bi bi-hospital"></i></span>
+                                <input type="text" class="form-control" formControlName="name"
+                                    placeholder="e.g. City General Hospital">
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Address</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text sys-input-icon"><i class="bi bi-geo-alt"></i></span>
+                                <input type="text" class="form-control" formControlName="address"
+                                    placeholder="e.g. 123 Medical Ave, City">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text sys-input-icon"><i class="bi bi-telephone"></i></span>
+                                <input type="text" class="form-control" formControlName="phone"
+                                    placeholder="e.g. +1 (555) 000-1234">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm fw-bold" [disabled]="hospitalForm.invalid">
+                            <i class="bi bi-save me-1"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patients Management Tab -->
+        <div class="tab-pane fade show active" *ngIf="activeTab === 'patients'">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header sys-card-header-light d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-list-ul me-2"></i>Patient Database</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="sys-badge">{{ patients.length }} patients</span>
+                        <button class="btn btn-primary btn-sm fw-bold" [routerLink]="['/registration']">
+                            <i class="bi bi-plus-lg me-1"></i> New
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0 sys-table">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Name</th>
+                                <th>Age / Gender</th>
+                                <th>Contact</th>
+                                <th>Address</th>
+                                <th class="text-end pe-3" style="width: 60px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let p of patients" class="animate-fade-in">
+                                <td class="ps-3 fw-600">{{ p.name }}</td>
+                                <td class="text-muted">{{ p.age }} / {{ p.gender }}</td>
+                                <td class="text-muted">{{ p.phone }}</td>
+                                <td class="text-truncate text-muted" style="max-width: 140px;">{{ p.address }}</td>
+                                <td class="text-end pe-3">
+                                    <button class="btn btn-sm btn-outline-danger sys-btn-icon"
+                                        (click)="deletePatient(p.id)" title="Remove">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="patients.length === 0">
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    <i class="bi bi-people" style="font-size: 1.5rem; opacity: 0.25;"></i>
+                                    <p class="mt-1 mb-0" style="font-size: 0.78rem;">No patients found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

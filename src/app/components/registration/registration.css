@@ -1,0 +1,140 @@
+/* Registration Component Styles */
+
+:host {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.container {
+    max-width: 900px;
+}
+
+.card-header.bg-primary h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.card-body.p-5 {
+    padding: 2.5rem !important;
+}
+
+/* Success Modal Enhancement */
+.modal-content {
+    border-radius: var(--mc-radius) !important;
+    border: none !important;
+    overflow: hidden;
+    box-shadow: var(--mc-shadow-xl);
+}
+
+.modal-header.bg-success {
+    background: var(--mc-gradient-success) !important;
+    border: none;
+    padding: 1.2rem 1.5rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-body h4 i {
+    animation: checkBounce 0.5s ease-out;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--mc-border);
+    padding: 1rem 1.5rem;
+}
+
+/* --- Grace Hospital Pre-printed Stationery Layout --- */
+
+/* Hide on screen by default */
+.print-slip-container {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body,
+    html {
+        background: transparent;
+    }
+
+    .no-print,
+    header,
+    footer {
+        display: none !important;
+    }
+
+    /* main content wrapper fix */
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .print-slip-container {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        /* Transparent to print on existing paper */
+        z-index: 9999;
+    }
+
+    /* A4 Page Structure */
+    .grace-hospital-page {
+        width: 210mm;
+        height: 296mm;
+        position: relative;
+        background: transparent;
+        margin: 0 auto;
+        color: #000;
+        font-family: 'Arial', sans-serif;
+        font-weight: 600;
+        font-size: 11pt;
+    }
+
+    /* 
+       POSITIONING COORDINATES (Estimated from Image)
+       Adjust top/left values in mm to calibrate with the printer.
+    */
+
+    /* Name: Starts below header, to the right of "Name:" label */
+    /* Header approx 45mm tall? Let's guess top: 46mm, left: 100mm */
+    .position-name {
+        position: absolute;
+        top: 48mm;
+        left: 95mm;
+    }
+
+    /* Age/Sex: Below Name */
+    .position-age-sex {
+        position: absolute;
+        top: 58mm;
+        left: 95mm;
+    }
+
+    /* Date: Same line as Age, aligned right */
+    .position-date {
+        position: absolute;
+        top: 58mm;
+        left: 170mm;
+    }
+
+    /* Address: Below Age */
+    .position-address {
+        position: absolute;
+        top: 68mm;
+        left: 95mm;
+        max-width: 100mm;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}

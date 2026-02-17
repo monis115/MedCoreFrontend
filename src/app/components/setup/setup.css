@@ -1,0 +1,146 @@
+/* Setup Component Styles */
+
+:host {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1a5c57 0%, #17706a 40%, #1d8a82 70%, #1a6e68 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative floating orbs */
+:host::before {
+    content: '';
+    position: absolute;
+    top: -15%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(56, 178, 172, 0.10) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+:host::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(30, 58, 95, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    animation: fadeInUp 0.7s ease-out;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 20px 50px rgba(30, 58, 95, 0.08), 0 8px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+.setup-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(56, 178, 172, 0.12) 0%, rgba(56, 178, 172, 0.05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.form-control.form-control-lg {
+    background: #f7fbfc !important;
+    border: 2px solid #e0eef3 !important;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    color: var(--mc-text);
+}
+
+.form-control.form-control-lg::placeholder {
+    color: #a8c4cf;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.form-control.form-control-lg:focus {
+    background: #ffffff !important;
+    border-color: var(--mc-accent) !important;
+    box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.12) !important;
+}
+
+.btn-primary.btn-lg {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+    border: none;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 15px rgba(30, 58, 95, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary.btn-lg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 58, 95, 0.35);
+}
+
+.btn-primary.btn-lg:active {
+    transform: translateY(0);
+}
+
+/* Colored Input Icons */
+.input-icon {
+    border: 2px solid #e0eef3 !important;
+    border-right: none !important;
+    background: transparent !important;
+    font-size: 1.1rem;
+    padding: 0.6rem 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.icon-bg-blue {
+    color: var(--mc-primary);
+    background: rgba(30, 58, 95, 0.06) !important;
+}
+
+.icon-bg-teal {
+    color: var(--mc-accent);
+    background: rgba(56, 178, 172, 0.06) !important;
+}
+
+.icon-bg-amber {
+    color: var(--mc-accent-warm);
+    background: rgba(230, 126, 34, 0.06) !important;
+}
+
+/* When input is focused, highlight the icon too */
+.input-group:focus-within .input-icon {
+    border-color: var(--mc-accent) !important;
+}
+
+.input-group:focus-within .icon-bg-blue {
+    background: rgba(30, 58, 95, 0.10) !important;
+}
+
+.input-group:focus-within .icon-bg-teal {
+    background: rgba(56, 178, 172, 0.10) !important;
+}
+
+.input-group:focus-within .icon-bg-amber {
+    background: rgba(230, 126, 34, 0.10) !important;
+}
+
+.input-group .form-control-lg {
+    border-left: none !important;
+}
+
+.input-group .form-control-lg:focus {
+    border-left: none !important;
+}

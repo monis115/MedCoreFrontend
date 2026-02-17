@@ -1,0 +1,173 @@
+/* Billing Component Styles */
+
+:host {
+    display: block;
+    height: 100%;
+}
+
+/* Specific overrides for the split-pane layout */
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    border-radius: 0 !important;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.1s;
+}
+
+.list-group-item:hover {
+    background-color: var(--mc-surface-alt);
+}
+
+.list-group-item.active-charge {
+    background-color: #f0fdfa;
+    /* Teal 50 */
+    border-left: 3px solid var(--mc-primary);
+}
+
+.visible-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--mc-text-secondary);
+    border-radius: 3px;
+    background-color: white;
+}
+
+.visible-checkbox:checked {
+    background-color: var(--mc-primary);
+    border-color: var(--mc-primary);
+}
+
+.badge {
+    font-weight: 500;
+}
+
+/* Table overrides */
+.table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mc-text-secondary);
+}
+
+.item-action {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+tr:hover .item-action {
+    opacity: 1;
+}
+
+/* Modal / Preview Styles */
+.modal {
+    z-index: 1050;
+}
+
+.modal-content {
+    border-radius: var(--mc-radius);
+    overflow: hidden;
+}
+
+.a4-container {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Floating Print Button (if used outside modal) */
+.fixed-bottom .btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--mc-primary);
+    color: white;
+    border: none;
+    transition: transform 0.2s;
+}
+
+.fixed-bottom .btn:hover {
+    transform: scale(1.05);
+    background: var(--mc-primary-light);
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .modal-content {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* Invoice Page Styling */
+    .invoice-page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 20mm !important;
+        /* Professional Margins */
+        margin: 0 auto;
+        box-shadow: none !important;
+        background-color: white !important;
+        color: black !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        /* Bill/Receipt Font */
+    }
+
+    /* Ensure styles apply to screen preview too if desired, but here specific for print/preview class */
+}
+
+/* Base style for preview (outside media print) */
+.invoice-page {
+    padding: 20mm !important;
+    /* Consistent padding in preview */
+    font-family: 'Courier New', Courier, monospace !important;
+    /* Bill/Receipt Font */
+}
+
+/* Invoice Specific Spacing adjustments */
+.invoice-page h1 {
+    font-size: 24pt;
+    color: #0f766e !important;
+}
+
+/* Teal Header */
+.invoice-page h2 {
+    font-size: 14pt;
+    margin-bottom: 5mm;
+}
+
+.invoice-page p {
+    margin-bottom: 2mm;
+    line-height: 1.4;
+}
+
+.invoice-page .table th {
+    padding: 1mm 0 !important;
+    border-bottom: 1px dashed #000 !important;
+    /* Dashed for receipts */
+    font-size: 10pt !important;
+    color: black !important;
+    text-transform: uppercase;
+}
+
+.invoice-page .table td {
+    padding: 1mm 0 !important;
+    /* Compact rows */
+    border-bottom: none !important;
+    /* Clean look */
+    font-size: 10pt !important;
+}
+
+.invoice-page .table tr:last-child td {
+    border-bottom: none !important;
+}

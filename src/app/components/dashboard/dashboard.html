@@ -1,0 +1,96 @@
+<div class="container-fluid p-4" style="max-width: 1400px;">
+    <!-- Hero / Status Bar -->
+    <div class="card mb-4 animate-fade-in-up bg-white">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h3 fw-bold text-black mb-1">{{ hospitalName }}</h1>
+                <div class="text-muted small">
+                    <span *ngIf="hospitalAddress" class="me-3"><i class="bi bi-geo-alt me-1 text-primary"></i> {{
+                        hospitalAddress
+                        }}</span>
+                    <span><i class="bi bi-calendar3 me-1 text-primary"></i> {{ currentDate | date:'fullDate' }}</span>
+                </div>
+            </div>
+            <div class="d-flex gap-4">
+                <div class="text-end">
+                    <div class="h2 fw-bold mb-0 text-black">{{ patientCount }}</div>
+                    <div class="small text-primary text-uppercase fw-bold">Patients</div>
+                </div>
+                <div class="border-start"></div>
+                <div class="text-end">
+                    <div class="h2 fw-bold mb-0 text-black">{{ doctorCount }}</div>
+                    <div class="small text-primary text-uppercase fw-bold">Doctors</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Grid -->
+    <h6 class="text-uppercase text-muted fw-bold mb-3 small opacity-75">Modules & Actions</h6>
+    <div class="row g-3">
+        <!-- New Patient -->
+        <div class="col-md-3">
+            <div class="card h-100 action-card" [routerLink]="['/registration']">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-person-plus-fill fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Registration</h5>
+                    <p class="small text-muted mb-0">Add new patient</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Bill -->
+        <div class="col-md-3">
+            <div class="card h-100 action-card" [routerLink]="['/billing']">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 text-success">
+                        <i class="bi bi-receipt-cutoff fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Billing</h5>
+                    <p class="small text-muted mb-0">Create new invoice</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors -->
+        <div class="col-md-3">
+            <div class="card h-100 action-card" [routerLink]="['/doctors']">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 text-danger">
+                        <i class="bi bi-heart-pulse-fill fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Doctors</h5>
+                    <p class="small text-muted mb-0">Manage staff</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charges -->
+        <div class="col-md-3">
+            <div class="card h-100 action-card" [routerLink]="['/charges']">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 text-info">
+                        <i class="bi bi-tags-fill fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Charges</h5>
+                    <p class="small text-muted mb-0">Master price list</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hospital Settings -->
+        <div class="col-md-3">
+            <div class="card h-100 action-card" [routerLink]="['/admin']" [queryParams]="{tab: 'hospital'}">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3 text-secondary">
+                        <i class="bi bi-building-gear fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Settings</h5>
+                    <p class="small text-muted mb-0">Hospital profile</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

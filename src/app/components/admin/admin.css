@@ -1,0 +1,96 @@
+/* Admin Component Styles */
+
+:host {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.container {
+    max-width: 900px;
+}
+
+/* Tab Content Animation */
+.tab-pane {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Hospital Form */
+.card-body.p-5 {
+    padding: 2.5rem !important;
+}
+
+.card-body.p-5 h3 {
+    color: var(--mc-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Patient Table */
+.card-header.bg-light {
+    background: #f7fafc !important;
+    border-bottom: 1px solid var(--mc-border);
+    padding: 1rem 1.5rem !important;
+}
+
+.card-header.bg-light h5 {
+    font-weight: 700;
+    color: var(--mc-text);
+}
+
+/* Patient Row Hover */
+.table-hover tbody tr:hover td {
+    color: var(--mc-primary);
+}
+
+/* Empty State */
+td.text-muted {
+    font-style: italic;
+}
+
+/* --- Navigation Pills (Custom Teal) --- */
+.nav-pills .nav-link {
+    color: var(--mc-text-secondary);
+    background-color: var(--mc-surface);
+    border: 1px solid var(--mc-border-light);
+    margin: 0 0.2rem;
+    border-radius: var(--mc-radius);
+    transition: all 0.2s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: var(--mc-surface-alt);
+    color: var(--mc-primary);
+    border-color: var(--mc-primary);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--mc-primary) !important;
+    /* Medical Teal */
+    color: white !important;
+    border-color: var(--mc-primary-dark);
+    box-shadow: 0 2px 4px rgba(15, 118, 110, 0.2);
+}
+
+/* --- Hospital Label/Text Styles --- */
+.form-label {
+    color: black !important;
+    /* Force Black as requested */
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.input-group-text.sys-input-icon {
+    background-color: var(--mc-surface-alt);
+    color: var(--mc-primary);
+    /* Teal Green Icon */
+    border-color: var(--mc-border);
+}
+
+.card-header.sys-card-header {
+    background-color: #f1f5f9;
+    color: var(--mc-primary);
+    /* Teal Green Text */
+    font-weight: 800;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--mc-border);
+}

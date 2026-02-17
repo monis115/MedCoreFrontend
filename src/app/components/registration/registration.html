@@ -1,0 +1,112 @@
+<div class="container mt-4 mb-5 no-print">
+    <div class="page-bar animate-fade-in-up">
+        <div class="page-bar-left">
+            <div class="page-icon"><i class="bi bi-person-plus-fill"></i></div>
+            <div>
+                <h2 class="page-title">New Patient Registration</h2>
+                <p class="page-desc">Fill in patient details and print registration slip</p>
+            </div>
+        </div>
+        <a routerLink="/" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 animate-fade-in-up stagger-1">
+        <div class="card-header sys-card-header">
+            <i class="bi bi-person-vcard me-2"></i> Patient Details
+        </div>
+        <div class="card-body p-4">
+            <form [formGroup]="patientForm" (ngSubmit)="registerPatient()" class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text sys-input-icon"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control" formControlName="name" placeholder="e.g. John Doe">
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Age</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text sys-input-icon"><i class="bi bi-calendar2"></i></span>
+                        <input type="number" class="form-control" formControlName="age" placeholder="e.g. 30">
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select form-select-sm" formControlName="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text sys-input-icon"><i class="bi bi-telephone"></i></span>
+                        <input type="text" class="form-control" formControlName="phone"
+                            placeholder="e.g. +91 98765 43210">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Address</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text sys-input-icon"><i class="bi bi-geo-alt"></i></span>
+                        <input type="text" class="form-control" formControlName="address"
+                            placeholder="e.g. 123 Main St, City">
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 text-end border-top pt-3">
+                    <button type="submit" class="btn btn-primary px-4" [disabled]="patientForm.invalid">
+                        <i class="bi bi-printer-fill me-2"></i> Register & Print Slip
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Grace Hospital Pre-printed Stationery Layout -->
+<div class="print-slip-container" *ngIf="showSlip">
+    <div class="grace-hospital-page">
+        <!-- Only Data Values, Positioned Absolutely -->
+
+        <!-- Name Value -->
+        <div class="print-value position-name">{{ lastRegisteredPatient?.name }}</div>
+
+        <!-- Age/Sex Value -->
+        <div class="print-value position-age-sex">{{ lastRegisteredPatient?.age }} Y / {{ lastRegisteredPatient?.gender
+            }}</div>
+
+        <!-- Date Value -->
+        <div class="print-value position-date">{{ currentDate | date:'dd/MM/yyyy' }}</div>
+
+        <!-- Address Value -->
+        <div class="print-value position-address">{{ lastRegisteredPatient?.address }} (Ph: {{
+            lastRegisteredPatient?.phone }})</div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade show no-print" tabindex="-1" style="display: block; background: rgba(0,0,0,0.4);"
+    *ngIf="showSlip">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 rounded-3 shadow-lg">
+            <div class="modal-body text-center py-4 px-3">
+                <div class="success-check">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <h5 class="fw-bold mb-1" style="color: var(--mc-text);">Patient Registered!</h5>
+                <p class="text-muted mb-3" style="font-size: 0.8rem;">Registration slip is being printed.</p>
+                <button type="button" class="btn btn-outline-secondary btn-sm w-100"
+                    (click)="closeSlip()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

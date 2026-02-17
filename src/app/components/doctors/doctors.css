@@ -1,0 +1,39 @@
+/* Doctors Component Styles */
+
+:host {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+/* Add Doctor Form Card */
+.col-md-4 .card-header.bg-primary {
+    background: var(--mc-gradient-accent) !important;
+}
+
+/* Specialization Badges */
+.badge.bg-secondary {
+    background: rgba(56, 178, 172, 0.12) !important;
+    color: var(--mc-accent) !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Doctor Name */
+td.fw-bold {
+    color: var(--mc-text);
+}
+
+/* Delete Button */
+.btn-outline-danger {
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+}
+
+/* Empty State */
+.text-muted {
+    font-style: italic;
+}

@@ -1,0 +1,74 @@
+<!-- Boot Splash Screen -->
+<div class="boot-splash" *ngIf="isLoading">
+    <div class="boot-splash-inner">
+        <div class="boot-spinner">
+            <div class="spinner-ring"></div>
+            <i class="bi bi-plus-circle-fill boot-logo"></i>
+        </div>
+        <div class="boot-text">
+            <span class="boot-title">MedCore</span>
+            <span class="boot-sub">Loading System...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Global Loading Overlay (for data operations) -->
+<div class="loading-overlay" *ngIf="isProcessing">
+    <div class="loading-spinner-sm"></div>
+</div>
+
+<!-- Sticky Header -->
+<header class="app-header no-print" *ngIf="showHeader && !isLoading">
+    <div class="header-inner">
+        <a routerLink="/" class="header-brand">
+            <div class="header-logo-wrap">
+                <i class="bi bi-plus-circle-fill header-logo"></i>
+            </div>
+            <div class="header-text">
+                <span class="header-name">MedCore</span>
+                <span class="header-address">by Zorix Lab</span>
+            </div>
+        </a>
+        <div class="header-nav">
+            <a routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}"
+                class="header-nav-link">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+            <a routerLink="/registration" routerLinkActive="nav-active" class="header-nav-link">
+                <i class="bi bi-person-plus-fill"></i>
+                <span>Register</span>
+            </a>
+            <a routerLink="/billing" routerLinkActive="nav-active" class="header-nav-link">
+                <i class="bi bi-receipt"></i>
+                <span>Billing</span>
+            </a>
+            <a routerLink="/doctors" routerLinkActive="nav-active" class="header-nav-link">
+                <i class="bi bi-heart-pulse-fill"></i>
+                <span>Doctors</span>
+            </a>
+            <a routerLink="/admin" routerLinkActive="nav-active" class="header-nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span>Admin</span>
+            </a>
+            <a routerLink="/charges" routerLinkActive="nav-active" class="header-nav-link">
+                <i class="bi bi-tag-fill"></i>
+                <span>Charges Master</span>
+            </a>
+        </div>
+        <div class="header-status no-print">
+            <span class="status-dot"></span>
+            <span class="status-text">System Online</span>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main [class.with-header]="showHeader && !isLoading" [class.page-transition]="!isLoading">
+    <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="app-footer no-print" *ngIf="showHeader && !isLoading">
+    <span>MedCore v1.0 — Developed by <strong>Zorix Lab</strong></span>
+</footer>
