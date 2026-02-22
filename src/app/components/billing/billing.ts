@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ApiService } from '../../services/api';
+import { NotificationService } from '../../services/notification.service';
 import { Hospital, Doctor, Patient, Bill, BillItem, ChargesList } from '../../models/medcore.models';
 
 @Component({
@@ -40,20 +41,35 @@ export class BillingComponent implements OnInit {
   newCustomItemName: string = '';
   newCustomItemCost: number = 0;
 
-  constructor(private apiService: ApiService) { }
+  constructor(
+    private apiService: ApiService,
+    private notify: NotificationService
+  ) { }
 
   ngOnInit(): void {
     this.loadData();
   }
 
   loadData() {
-    this.apiService.getHospitalInfo().subscribe(data => this.hospital = data);
-    this.apiService.getDoctors(true).subscribe(data => this.doctors = data); // Active doctors only
-    this.apiService.getPatients().subscribe(data => {
-      this.patients = data || [];
-      this.filteredPatients = this.patients; // Initialize filtered list
+    this.apiService.getHospitalInfo().subscribe({
+      next: (data) => this.hospital = data,
+      error: () => this.notify.error('Failed to load hospital info')
     });
-    this.apiService.getAllChargesLists().subscribe(data => this.chargesList = data);
+    this.apiService.getDoctors(true).subscribe({
+      next: (data) => this.doctors = data,
+      error: () => this.notify.error('Failed to load doctors')
+    });
+    this.apiService.getPatients().subscribe({
+      next: (data) => {
+        this.patients = data || [];
+        this.filteredPatients = this.patients;
+      },
+      error: () => this.notify.error('Failed to load patients')
+    });
+    this.apiService.getAllChargesLists().subscribe({
+      next: (data) => this.chargesList = data,
+      error: () => this.notify.error('Failed to load charges')
+    });
   }
 
   onDoctorSelect() {
@@ -169,24 +185,18 @@ export class BillingComponent implements OnInit {
           this.isLoading = false;
           this.billGenerated = true;
           this.billDate = new Date();
-          // Optionally store the response if it contains generated ID or PDF path
+          this.notify.success('Bill generated successfully!');
         },
         error: (err) => {
           console.error('Error generating bill', err);
           this.isLoading = false;
+          this.notify.error('Failed to generate bill. Please try again.');
         }
       });
     }
   }
 
   printBill() {
-    // If running inside Electron, use native PDF opener
-    if ((window as any).electronAPI) {
-      // For future: when backend returns a PDF path, use:
-      // (window as any).electronAPI.openPdf(response.pdfPath);
-      window.print();
-    } else {
-      window.print();
-    }
+    window.print();
   }
 }

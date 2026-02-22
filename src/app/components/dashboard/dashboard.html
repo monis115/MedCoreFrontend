@@ -25,11 +25,14 @@
         </div>
     </div>
 
+
+
     <!-- Quick Actions Grid -->
-    <h6 class="text-uppercase text-muted fw-bold mb-3 small opacity-75">Modules & Actions</h6>
-    <div class="row g-3">
+    <h6 class="text-uppercase text-muted fw-bold mb-3 small opacity-75 animate-fade-in-up stagger-3">Modules & Actions
+    </h6>
+    <div class="row g-3 animate-fade-in-up stagger-3">
         <!-- New Patient -->
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card h-100 action-card" [routerLink]="['/registration']">
                 <div class="card-body text-center p-4">
                     <div class="mb-3 text-primary">
@@ -42,7 +45,7 @@
         </div>
 
         <!-- Generate Bill -->
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card h-100 action-card" [routerLink]="['/billing']">
                 <div class="card-body text-center p-4">
                     <div class="mb-3 text-success">
@@ -55,7 +58,7 @@
         </div>
 
         <!-- Doctors -->
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card h-100 action-card" [routerLink]="['/doctors']">
                 <div class="card-body text-center p-4">
                     <div class="mb-3 text-danger">
@@ -67,21 +70,21 @@
             </div>
         </div>
 
-        <!-- Charges -->
-        <div class="col-md-3">
+        <!-- Charge Master -->
+        <div class="col-md-4">
             <div class="card h-100 action-card" [routerLink]="['/charges']">
                 <div class="card-body text-center p-4">
-                    <div class="mb-3 text-info">
+                    <div class="mb-3 text-warning">
                         <i class="bi bi-tags-fill fs-1"></i>
                     </div>
-                    <h5 class="fw-bold mb-1">Charges</h5>
-                    <p class="small text-muted mb-0">Master price list</p>
+                    <h5 class="fw-bold mb-1">Charge Master</h5>
+                    <p class="small text-muted mb-0">Manage billing items</p>
                 </div>
             </div>
         </div>
 
         <!-- Hospital Settings -->
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card h-100 action-card" [routerLink]="['/admin']" [queryParams]="{tab: 'hospital'}">
                 <div class="card-body text-center p-4">
                     <div class="mb-3 text-secondary">

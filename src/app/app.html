@@ -17,6 +17,23 @@
     <div class="loading-spinner-sm"></div>
 </div>
 
+<!-- Toast Notifications -->
+<div class="toast-container" *ngIf="toasts.length > 0">
+    <div *ngFor="let toast of toasts" class="toast-item" [class.toast-success]="toast.type === 'success'"
+        [class.toast-error]="toast.type === 'error'" [class.toast-info]="toast.type === 'info'"
+        [class.toast-warning]="toast.type === 'warning'">
+        <i class="bi" [class.bi-check-circle-fill]="toast.type === 'success'"
+            [class.bi-exclamation-triangle-fill]="toast.type === 'error'"
+            [class.bi-info-circle-fill]="toast.type === 'info'"
+            [class.bi-exclamation-circle-fill]="toast.type === 'warning'"></i>
+        <span class="toast-msg">{{ toast.message }}</span>
+        <button class="toast-close" (click)="dismissToast(toast.id)">&times;</button>
+    </div>
+</div>
+
+<!-- Global Search Palette (Cmd+K) -->
+<app-search-palette></app-search-palette>
+
 <!-- Sticky Header -->
 <header class="app-header no-print" *ngIf="showHeader && !isLoading">
     <div class="header-inner">
@@ -70,5 +87,5 @@
 
 <!-- Footer -->
 <footer class="app-footer no-print" *ngIf="showHeader && !isLoading">
-    <span>MedCore v1.0 — Developed by <strong>Zorix Lab</strong></span>
+    <span>MedCore v1.3 — Developed by <strong>Zorix Lab</strong></span>
 </footer>

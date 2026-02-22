@@ -73,18 +73,50 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let d of doctors" class="animate-fade-in">
-                                <td class="ps-3 fw-600">{{ d.name }}</td>
-                                <td><span class="sys-tag">{{ d.specialization }}</span></td>
-                                <td class="text-muted">{{ d.consultationFee | currency:'INR':'symbol':'1.0-0' }}</td>
-                                <td class="text-end pe-3">
-                                    <button class="btn btn-sm btn-outline-danger sys-btn-icon"
-                                        (click)="deleteDoctor(d.id)" title="Remove">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr *ngIf="doctors.length === 0">
+                            <!-- Skeleton Loading State -->
+                            <ng-container *ngIf="isLoading">
+                                <tr *ngFor="let dummy of [1,2,3]">
+                                    <td class="ps-3">
+                                        <div class="skeleton-line" style="width: 70%;"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton-line" style="width: 50%;"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton-line" style="width: 80%;"></div>
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <div class="skeleton-line" style="width: 30px; margin-left: auto;"></div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+
+                            <!-- Actual Data Rows -->
+                            <ng-container *ngIf="!isLoading">
+                                <tr *ngFor="let d of doctors" class="animate-fade-in">
+                                    <td class="ps-3 fw-600">{{ d.name }}</td>
+                                    <td><span class="sys-tag">{{ d.specialization }}</span></td>
+                                    <td class="text-muted">{{ d.consultationFee | currency:'INR':'symbol':'1.0-0' }}
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <button *ngIf="confirmDeleteId !== d.id"
+                                            class="btn btn-sm btn-outline-danger sys-btn-icon"
+                                            (click)="confirmDelete(d.id)" title="Remove">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                        <span *ngIf="confirmDeleteId === d.id" class="d-flex gap-1 justify-content-end">
+                                            <button class="btn btn-sm btn-danger"
+                                                (click)="deleteDoctor(d.id)">Sure?</button>
+                                            <button class="btn btn-sm btn-outline-secondary" (click)="cancelDelete()">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </ng-container>
+
+                            <!-- Empty State -->
+                            <tr *ngIf="!isLoading && doctors.length === 0">
                                 <td colspan="4" class="text-center py-4 text-muted">
                                     <i class="bi bi-person-badge" style="font-size: 1.5rem; opacity: 0.25;"></i>
                                     <p class="mt-1 mb-0" style="font-size: 0.78rem;">No doctors registered yet</p>

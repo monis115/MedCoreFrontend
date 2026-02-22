@@ -1,0 +1,43 @@
+<div class="search-backdrop" *ngIf="isOpen" (click)="onBackdropClick($event)">
+    <div class="search-palette animate-palette-in">
+        <div class="search-header">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" #searchInput [(ngModel)]="searchTerm" (input)="onSearch()"
+                placeholder="Search patients by name or phone..." class="search-input"
+                (keydown.enter)="filteredResults.length && goToPatient(filteredResults[0])"
+                (keydown.escape)="closePalette()">
+
+            <div class="search-shortcut">
+                <kbd>ESC</kbd>
+            </div>
+        </div>
+
+        <div class="search-results" *ngIf="searchTerm.trim()">
+            <div class="search-label" *ngIf="filteredResults.length">Patients</div>
+
+            <div class="result-item" *ngFor="let p of filteredResults; let i = index" (click)="goToPatient(p)"
+                [class.selected]="i === 0">
+                <div class="result-icon bg-primary-soft text-primary">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div class="result-info">
+                    <div class="result-name">{{p.name}}</div>
+                    <div class="result-meta">{{p.age}} Y • {{p.phone}}</div>
+                </div>
+                <div class="result-action">
+                    <i class="bi bi-arrow-return-left"></i>
+                </div>
+            </div>
+
+            <div class="search-empty" *ngIf="!filteredResults.length">
+                <i class="bi bi-emoji-frown fs-4 text-muted mb-2 d-block"></i>
+                No patients found matching "{{searchTerm}}"
+            </div>
+        </div>
+
+        <div class="search-footer" *ngIf="!searchTerm.trim()">
+            <span class="text-muted small"><i class="bi bi-keyboard me-1"></i> Start typing to search across the
+                database</span>
+        </div>
+    </div>
+</div>

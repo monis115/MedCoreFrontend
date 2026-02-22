@@ -63,8 +63,10 @@
                 </div>
 
                 <div class="col-12 mt-4 text-end border-top pt-3">
-                    <button type="submit" class="btn btn-primary px-4" [disabled]="patientForm.invalid">
-                        <i class="bi bi-printer-fill me-2"></i> Register & Print Slip
+                    <button type="submit" class="btn btn-primary px-4" [disabled]="patientForm.invalid || isSubmitting">
+                        <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+                        <i *ngIf="!isSubmitting" class="bi bi-check-circle-fill me-2"></i>
+                        {{ isSubmitting ? 'Registering...' : 'Register Patient' }}
                     </button>
                 </div>
             </form>
@@ -103,9 +105,16 @@
                     <i class="bi bi-check-lg"></i>
                 </div>
                 <h5 class="fw-bold mb-1" style="color: var(--mc-text);">Patient Registered!</h5>
-                <p class="text-muted mb-3" style="font-size: 0.8rem;">Registration slip is being printed.</p>
-                <button type="button" class="btn btn-outline-secondary btn-sm w-100"
-                    (click)="closeSlip()">Close</button>
+                <p class="text-muted mb-3" style="font-size: 0.8rem;">
+                    Registration ID: <strong>{{ registrationId }}</strong>
+                </p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-primary btn-sm flex-fill" (click)="printSlip()">
+                        <i class="bi bi-printer-fill me-1"></i> Print Slip
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm flex-fill"
+                        (click)="closeSlip()">Close</button>
+                </div>
             </div>
         </div>
     </div>

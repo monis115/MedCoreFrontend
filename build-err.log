@@ -1,0 +1,53 @@
+
+> medcore@1.3.0 electron:build:mac
+> ng build --configuration electron && electron-builder --mac
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+chunk-QWUXFQUD.js     | -             | 356.43 kB |                93.46 kB
+styles-M27AOT2Q.css   | styles        | 321.61 kB |                34.08 kB
+scripts-TTWY4XDY.js   | scripts       |  80.45 kB |                21.60 kB
+main-AJLT7BH7.js      | main          |  69.32 kB |                14.36 kB
+polyfills-DOYHMSTV.js | polyfills     |  35.73 kB |                11.58 kB
+
+                      | Initial total | 863.53 kB |               175.08 kB
+
+Lazy chunk files      | Names         |  Raw size | Estimated transfer size
+chunk-PCU75LDE.js     | charges       |   7.67 kB |                 2.35 kB
+
+Application bundle generation complete. [1.977 seconds] - 2026-02-21T07:13:47.968Z
+
+Output location: /Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/dist/MedCoreFrontend
+
+  • electron-builder  version=26.8.1 os=25.4.0
+  • loaded configuration  file=package.json ("build" field)
+  • author is missed in the package.json  appPackageFile=/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/package.json
+  • executing @electron/rebuild  electronVersion=35.7.5 arch=x64 buildFromSource=false workspaceRoot=/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=x64 electron=35.7.5 appOutDir=release/mac-universal-x64-temp
+  • searching for node modules  pm=npm searchDir=/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend
+  • duplicate dependency references  dependencies=["@angular/core@21.1.5","rxjs@7.8.2","@angular/compiler@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/common@21.1.5","@angular/compiler@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-server@21.1.5","@angular/router@21.1.5","mime-types@3.0.2","debug@4.4.3","http-errors@2.0.1","on-finished@2.4.1","qs@6.15.0","http-errors@2.0.1","iconv-lite@0.7.2","type-is@2.0.1","debug@4.4.3","on-finished@2.4.1","get-intrinsic@1.3.0","call-bind-apply-helpers@1.0.2","call-bind-apply-helpers@1.0.2","es-object-atoms@1.1.1","call-bound@1.0.4","get-intrinsic@1.3.0","side-channel-map@1.0.1","debug@4.4.3","debug@4.4.3","http-errors@2.0.1","mime-types@3.0.2","on-finished@2.4.1","send@1.2.1","mime-types@3.0.2"]
+  • default Electron icon is used  reason=application icon is not set
+  • executing @electron/rebuild  electronVersion=35.7.5 arch=arm64 buildFromSource=false workspaceRoot=/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=35.7.5 appOutDir=release/mac-universal-arm64-temp
+  • searching for node modules  pm=npm searchDir=/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend
+  • duplicate dependency references  dependencies=["@angular/core@21.1.5","rxjs@7.8.2","@angular/compiler@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/common@21.1.5","@angular/compiler@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-browser@21.1.5","rxjs@7.8.2","@angular/common@21.1.5","@angular/core@21.1.5","@angular/platform-server@21.1.5","@angular/router@21.1.5","mime-types@3.0.2","debug@4.4.3","http-errors@2.0.1","on-finished@2.4.1","qs@6.15.0","http-errors@2.0.1","iconv-lite@0.7.2","type-is@2.0.1","debug@4.4.3","on-finished@2.4.1","get-intrinsic@1.3.0","call-bind-apply-helpers@1.0.2","call-bind-apply-helpers@1.0.2","es-object-atoms@1.1.1","call-bound@1.0.4","get-intrinsic@1.3.0","side-channel-map@1.0.1","debug@4.4.3","debug@4.4.3","http-errors@2.0.1","mime-types@3.0.2","on-finished@2.4.1","send@1.2.1","mime-types@3.0.2"]
+  • packaging       platform=darwin arch=universal electron=35.7.5 appOutDir=release/mac-universal
+  • falling back to ad-hoc signature for macOS application code signing
+  • signing         file=release/mac-universal/MedCore.app platform=darwin type=distribution identityName=- identityHash=none provisioningProfile=none
+  ⨯ Command failed: codesign --sign - --force --timestamp --options runtime --entitlements /Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/node_modules/app-builder-lib/templates/entitlements.mac.plist /Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU)
+/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU): replacing existing signature
+/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU): resource fork, Finder information, or similar detritus not allowed
+  failedTask=build stackTrace=Error: Command failed: codesign --sign - --force --timestamp --options runtime --entitlements /Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/node_modules/app-builder-lib/templates/entitlements.mac.plist /Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU)
+/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU): replacing existing signature
+/Users/monis/Desktop/MasterFolder/workspace/Angular/MedCoreFrontend/release/mac-universal/MedCore.app/Contents/Frameworks/MedCore Helper (GPU).app/Contents/MacOS/MedCore Helper (GPU): resource fork, Finder information, or similar detritus not allowed
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            at genericNodeError (node:internal/errors:984:15)
+    at wrappedFn (node:internal/errors:538:14)
+    at ChildProcess.exithandler (node:child_process:422:12)
+    at ChildProcess.emit (node:events:524:28)
+    at maybeClose (node:internal/child_process:1104:16)
+    at Process.ChildProcess._handle.onexit (node:internal/child_process:304:5)

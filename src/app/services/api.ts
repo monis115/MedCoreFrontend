@@ -9,9 +9,17 @@ import { Hospital, Doctor, Patient, ChargesList } from '../models/medcore.models
 })
 export class ApiService {
 
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl: string;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+    // In Electron (file:// or app:// protocol), always use localhost backend
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    if (origin.startsWith('file://') || origin.startsWith('app://') || (typeof window !== 'undefined' && (window as any)?.electronAPI)) {
+      this.apiUrl = 'http://localhost:8081/api';
+    } else {
+      this.apiUrl = 'http://localhost:8081/api';
+    }
+  }
 
   // Hospital
   getHospitalInfo(): Observable<Hospital> {

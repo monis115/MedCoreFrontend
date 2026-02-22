@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ApiService } from '../../services/api';
+import { NotificationService } from '../../services/notification.service';
 import { Patient } from '../../models/medcore.models';
 
 @Component({
@@ -16,9 +17,14 @@ export class RegistrationComponent {
   lastRegisteredPatient?: Patient;
   registrationId?: number;
   showSlip = false;
+  isSubmitting = false;
   currentDate = new Date();
 
-  constructor(private fb: FormBuilder, private apiService: ApiService) {
+  constructor(
+    private fb: FormBuilder,
+    private apiService: ApiService,
+    private notify: NotificationService
+  ) {
     this.patientForm = this.fb.group({
       name: ['', Validators.required],
       age: ['', [Validators.required, Validators.min(0)]],
@@ -30,20 +36,27 @@ export class RegistrationComponent {
 
   registerPatient() {
     if (this.patientForm.valid) {
+      this.isSubmitting = true;
       this.apiService.addPatient(this.patientForm.value).subscribe({
         next: (patient) => {
           this.lastRegisteredPatient = patient;
-          // Use timestamp as ID if DB ID is missing for demo, but DB usually provides ID.
           this.registrationId = patient.id || Date.now();
           this.showSlip = true;
+          this.isSubmitting = false;
           this.patientForm.reset({ gender: 'Male' });
-
-          // Allow UI to update before printing
-          setTimeout(() => window.print(), 500);
+          this.notify.success('Patient registered successfully!');
         },
-        error: (err) => console.error('Registration failed', err)
+        error: (err) => {
+          console.error('Registration failed', err);
+          this.isSubmitting = false;
+          this.notify.error('Registration failed. Please check the backend connection.');
+        }
       });
     }
+  }
+
+  printSlip() {
+    setTimeout(() => window.print(), 300);
   }
 
   closeSlip() {

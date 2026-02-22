@@ -9,9 +9,16 @@ import { Hospital, Doctor, Patient } from '../models/medcore.models';
 })
 export class MedcoreService {
 
-  private apiUrl = 'http://localhost:8080/api';
+  private apiUrl: string;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    if (origin.startsWith('file://') || origin.startsWith('app://') || (typeof window !== 'undefined' && (window as any)?.electronAPI)) {
+      this.apiUrl = 'http://localhost:8081/api';
+    } else {
+      this.apiUrl = 'http://localhost:8081/api';
+    }
+  }
 
   // Hospital
   getHospitalInfo(): Observable<Hospital> {
@@ -58,7 +65,7 @@ export class MedcoreService {
 
   private handleError(error: HttpErrorResponse) {
     let errorMessage = 'An unknown error occurred!';
-    if (error.error instanceof ErrorEvent) {
+    if (typeof ErrorEvent !== 'undefined' && error.error instanceof ErrorEvent) {
       // Client-side error
       errorMessage = `Error: ${error.error.message}`;
     } else {

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ApiService } from '../../services/api';
+import { NotificationService } from '../../services/notification.service';
 import { Doctor } from '../../models/medcore.models';
 
 @Component({
@@ -13,9 +14,17 @@ import { Doctor } from '../../models/medcore.models';
 })
 export class DoctorsComponent implements OnInit {
   doctors: Doctor[] = [];
+  isLoading = true;
   doctorForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private apiService: ApiService) {
+  // Inline delete confirmation
+  confirmDeleteId?: number;
+
+  constructor(
+    private fb: FormBuilder,
+    private apiService: ApiService,
+    private notify: NotificationService
+  ) {
     this.doctorForm = this.fb.group({
       name: ['', Validators.required],
       specialization: ['', Validators.required],
@@ -28,7 +37,17 @@ export class DoctorsComponent implements OnInit {
   }
 
   loadDoctors() {
-    this.apiService.getDoctors().subscribe(data => this.doctors = data);
+    this.isLoading = true;
+    this.apiService.getDoctors().subscribe({
+      next: (data) => {
+        this.doctors = data;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.notify.error('Failed to load doctors');
+        this.isLoading = false;
+      }
+    });
   }
 
   addDoctor() {
@@ -37,16 +56,30 @@ export class DoctorsComponent implements OnInit {
         next: (newDoc) => {
           this.doctors.push(newDoc);
           this.doctorForm.reset({ consultationFee: 0 });
+          this.notify.success('Doctor added successfully!');
         },
-        error: (err) => console.error('Error adding doctor', err)
+        error: () => this.notify.error('Failed to add doctor')
       });
     }
   }
 
+  confirmDelete(id?: number) {
+    this.confirmDeleteId = id;
+  }
+
+  cancelDelete() {
+    this.confirmDeleteId = undefined;
+  }
+
   deleteDoctor(id?: number) {
-    if (id && confirm('Delete this doctor?')) {
-      this.apiService.deleteDoctor(id).subscribe(() => {
-        this.doctors = this.doctors.filter(d => d.id !== id);
+    if (id) {
+      this.apiService.deleteDoctor(id).subscribe({
+        next: () => {
+          this.doctors = this.doctors.filter(d => d.id !== id);
+          this.confirmDeleteId = undefined;
+          this.notify.success('Doctor removed');
+        },
+        error: () => this.notify.error('Failed to delete doctor')
       });
     }
   }

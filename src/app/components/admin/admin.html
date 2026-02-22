@@ -95,19 +95,52 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let p of patients" class="animate-fade-in">
-                                <td class="ps-3 fw-600">{{ p.name }}</td>
-                                <td class="text-muted">{{ p.age }} / {{ p.gender }}</td>
-                                <td class="text-muted">{{ p.phone }}</td>
-                                <td class="text-truncate text-muted" style="max-width: 140px;">{{ p.address }}</td>
-                                <td class="text-end pe-3">
-                                    <button class="btn btn-sm btn-outline-danger sys-btn-icon"
-                                        (click)="deletePatient(p.id)" title="Remove">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr *ngIf="patients.length === 0">
+                            <!-- Skeleton Loading State -->
+                            <ng-container *ngIf="isLoadingPatients">
+                                <tr *ngFor="let dummy of [1,2,3,4]">
+                                    <td class="ps-3">
+                                        <div class="skeleton-line" style="width: 80%;"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton-line" style="width: 60%;"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton-line" style="width: 70%;"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton-line" style="width: 90%;"></div>
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <div class="skeleton-line" style="width: 30px; margin-left: auto;"></div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+
+                            <!-- Actual Data Rows -->
+                            <ng-container *ngIf="!isLoadingPatients">
+                                <tr *ngFor="let p of patients" class="animate-fade-in">
+                                    <td class="ps-3 fw-600">{{ p.name }}</td>
+                                    <td class="text-muted">{{ p.age }} / {{ p.gender }}</td>
+                                    <td class="text-muted">{{ p.phone }}</td>
+                                    <td class="text-truncate text-muted" style="max-width: 140px;">{{ p.address }}</td>
+                                    <td class="text-end pe-3">
+                                        <button *ngIf="confirmDeleteId !== p.id"
+                                            class="btn btn-sm btn-outline-danger sys-btn-icon"
+                                            (click)="confirmDelete(p.id)" title="Remove">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                        <span *ngIf="confirmDeleteId === p.id" class="d-flex gap-1 justify-content-end">
+                                            <button class="btn btn-sm btn-danger"
+                                                (click)="deletePatient(p.id)">Sure?</button>
+                                            <button class="btn btn-sm btn-outline-secondary" (click)="cancelDelete()">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <!-- Empty State -->
+                            <tr *ngIf="!isLoadingPatients && patients.length === 0">
                                 <td colspan="5" class="text-center py-4 text-muted">
                                     <i class="bi bi-people" style="font-size: 1.5rem; opacity: 0.25;"></i>
                                     <p class="mt-1 mb-0" style="font-size: 0.78rem;">No patients found</p>

@@ -63,10 +63,18 @@
                                     title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
-                                <button class="btn btn-link btn-sm text-danger p-0" (click)="deleteCharge(charge.id!)"
+                                <button *ngIf="confirmDeleteId !== charge.id"
+                                    class="btn btn-link btn-sm text-danger p-0" (click)="confirmDelete(charge.id!)"
                                     title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </button>
+                                <span *ngIf="confirmDeleteId === charge.id" class="d-inline-flex gap-1">
+                                    <button class="btn btn-sm btn-danger py-0 px-1"
+                                        (click)="deleteCharge(charge.id!)">Sure?</button>
+                                    <button class="btn btn-sm btn-outline-secondary py-0 px-1" (click)="cancelDelete()">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </span>
                             </td>
                         </ng-container>
 

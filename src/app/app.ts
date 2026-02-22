@@ -3,10 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd, NavigationStart, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { ApiService } from './services/api';
+import { NotificationService, ToastMessage } from './services/notification.service';
+import { SearchPaletteComponent } from './components/shared/search/search';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, RouterModule],
+  imports: [CommonModule, RouterOutlet, RouterModule, SearchPaletteComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -17,10 +19,23 @@ export class AppComponent implements OnInit {
   showHeader: boolean = false;
   isLoading: boolean = true;
   isProcessing: boolean = false;
+  toasts: ToastMessage[] = [];
 
-  constructor(private apiService: ApiService, private router: Router) { }
+  constructor(
+    private apiService: ApiService,
+    private router: Router,
+    private notificationService: NotificationService
+  ) { }
 
   ngOnInit() {
+    // Subscribe to toast notifications
+    this.notificationService.toasts$.subscribe(toast => {
+      this.toasts.push(toast);
+    });
+    this.notificationService.dismiss$.subscribe(id => {
+      this.toasts = this.toasts.filter(t => t.id !== id);
+    });
+
     // Show processing spinner on route changes
     this.router.events.pipe(
       filter(event => event instanceof NavigationStart)
@@ -57,5 +72,9 @@ export class AppComponent implements OnInit {
         setTimeout(() => { this.isLoading = false; }, 1200);
       }
     });
+  }
+
+  dismissToast(id: number) {
+    this.notificationService.dismiss(id);
   }
 }

@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+electron/jre-win/
+electron/jre-mac/
+electron/backend/
+release/
