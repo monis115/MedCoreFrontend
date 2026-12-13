@@ -1,59 +1,60 @@
-# MedCoreFrontend
+# MedCore · User interface
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+MedCore brings patient registration, doctor records, charge setup and billing into one hospital management application.
 
-## Development server
+[Companion backend](https://github.com/monis115/MedCoreBackend) · [Build scripts](package.json)
 
-To start a local development server, run:
+## Patient registration and billing walkthrough
 
-```bash
-ng serve
+See how hospital setup and patient registration lead to an itemised bill. These illustrations use fictional data and show the workflow without running the application.
+
+![Set up the hospital → Register a patient → Review itemised charges](docs/demo/preview.gif)
+
+[Download the 15-second video](docs/demo/walkthrough.mp4)
+
+[1. Set up the hospital](docs/demo/step-1.png) · [2. Register a patient](docs/demo/step-2.png) · [3. Review itemised charges](docs/demo/step-3.png)
+
+## Local Docker sandbox
+
+Run from the repository root with Docker Compose v2. This is a disposable development configuration. Use fictional records only.
+
+```sh
+docker compose -f compose.local.yaml up --build
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Start the matching backend first. Open http://localhost:4200 after Angular finishes compiling. Run only one frontend at a time. The development server uses the browser on the Docker host. This runs the web client only.
 
-## Code scaffolding
+Stop with `docker compose -f compose.local.yaml down -v` to discard sandbox data.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## How the application fits together
 
-```bash
-ng generate component component-name
+```mermaid
+flowchart TD
+  UI["Angular 21 in a browser or Electron"] -->|HTTP| API["Spring Boot 3.2.2 on Java 17"]
+  API --> S["Patient and billing services"]
+  S --> J["Spring Data JPA"]
+  J --> DB[("H2")]
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Run locally
 
-```bash
-ng generate --help
+Use Node.js 22.12 or a compatible later 22.x release and npm. Start the companion API first. Check the API base URL in the client configuration and confirm it points to a local instance on port 8081. Keep live accounts and data out of development builds.
+
+```sh
+npm install
+npm start
 ```
 
-## Building
+Open http://localhost:4200. If requests fail, check the destination in the browser Network panel and confirm the backend permits the local origin.
 
-To build the project run:
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Compile the web application |
+| `npm test` | Run the Angular test suite |
+| `npm run electron:dev` | Build and start the desktop client |\n| `npm run electron:build` | Package the desktop application |
 
-```bash
-ng build
-```
+## Demo walkthrough
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. Complete local setup and create a fictional doctor and a sample charge.\n2. Register a fictional patient and verify that the record appears in the patient list.\n3. Open billing, select the sample charge and compare the total with the configured amount.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Capture only the application window. Exclude credentials, personal records, real documents and browser notifications.
