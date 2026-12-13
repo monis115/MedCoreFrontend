@@ -4,6 +4,16 @@ MedCore brings patient registration, doctor records, charge setup and billing in
 
 [Companion backend](https://github.com/monis115/MedCoreBackend) · [Build scripts](package.json)
 
+## Patient registration and billing walkthrough
+
+See how hospital setup and patient registration lead to an itemised bill. These illustrations use fictional data and show the workflow without running the application.
+
+![Set up the hospital → Register a patient → Review itemised charges](docs/demo/preview.gif)
+
+[Download the 15-second video](docs/demo/walkthrough.mp4)
+
+[1. Set up the hospital](docs/demo/step-1.png) · [2. Register a patient](docs/demo/step-2.png) · [3. Review itemised charges](docs/demo/step-3.png)
+
 ## Local Docker sandbox
 
 Run from the repository root with Docker Compose v2. This is a disposable development configuration. Use fictional records only.
